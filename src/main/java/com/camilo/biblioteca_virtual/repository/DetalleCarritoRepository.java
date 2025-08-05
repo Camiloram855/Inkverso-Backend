@@ -10,4 +10,7 @@ import java.util.List;
 @Repository
 public interface DetalleCarritoRepository extends JpaRepository<DetalleCarrito, Long> {
     List<DetalleCarrito> findByCarrito(Carrito carrito);
+    List<DetalleCarrito> findByCarritoUsuarioId(Long idUsuario);
+
+
 }

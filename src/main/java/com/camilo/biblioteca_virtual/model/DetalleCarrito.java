@@ -1,6 +1,7 @@
 package com.camilo.biblioteca_virtual.model;
 
 import jakarta.persistence.*;
+import java.time.LocalDateTime;
 
 @Entity
 public class DetalleCarrito {
@@ -9,18 +10,22 @@ public class DetalleCarrito {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "id_carrito")
+    @ManyToOne(optional = false) // el detalle siempre debe estar asociado a un carrito
+    @JoinColumn(name = "id_carrito", nullable = false)
     private Carrito carrito;
 
-    @ManyToOne
-    @JoinColumn(name = "id_libro")
+    @ManyToOne(optional = false) // el detalle siempre debe tener un libro asociado
+    @JoinColumn(name = "id_libro", nullable = false)
     private Libro libro;
 
     private int cantidad;
     private double subtotal;
 
-    // 🔧 Getters y Setters
+    private boolean activo = true;
+
+    private LocalDateTime fechaCreacion = LocalDateTime.now();
+
+    // Getters y Setters
 
     public Long getId() {
         return id;
@@ -60,5 +65,21 @@ public class DetalleCarrito {
 
     public void setSubtotal(double subtotal) {
         this.subtotal = subtotal;
+    }
+
+    public boolean isActivo() {
+        return activo;
+    }
+
+    public void setActivo(boolean activo) {
+        this.activo = activo;
+    }
+
+    public LocalDateTime getFechaCreacion() {
+        return fechaCreacion;
+    }
+
+    public void setFechaCreacion(LocalDateTime fechaCreacion) {
+        this.fechaCreacion = fechaCreacion;
     }
 }
